@@ -10,13 +10,10 @@
     color: var(--text-color);
 }
 
-.bg-section {
-    background-color: var(--primary-color);
-}
-
 /* Body */
 body {
     margin: 0px;
+    background-color: rgb(236, 236, 236)
 }
 
 /* Header */
@@ -47,6 +44,10 @@ img {
     padding-bottom: 20px;
 }
 
+.bg-section {
+    background-color: var(--primary-color);
+}
+
 /* Navigation Page Links */
 
 .page-link {
@@ -73,7 +74,7 @@ li {
     display:inline-block;
     font-weight: bold;
     margin-top: 5px;
-    margin-right: 10px;
+    margin-right: 60px;
     margin-bottom: 5px;
 }
 
@@ -87,7 +88,8 @@ li {
 
 #finders-section {
     border: 2px solid var(--primary-color);
+    background-color: rgb(254, 254, 254);
     border-left: none;
     border-right: none;
-    margin-top: 15px;
+    margin-top: 0px;
 }
