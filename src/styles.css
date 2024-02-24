@@ -2,7 +2,7 @@
 
 :root {
     --primary-color: rgb(67, 179, 181);
-    --text-color: rgb(44, 46, 46);
+    --text-color:rgb(33,24,58)
   }
 
 * {
@@ -20,22 +20,31 @@ body {
 }
 
 /* Header */
+
+#header {
+    display: inline-block;
+    margin-left: 25px;
+    margin-top: 10px;
+    margin-right: 0px;
+    margin-bottom: 5px;
+    padding-top: 20px;
+}
+
+img {
+    display: inline-block;
+    width: auto;
+    height: 35px;
+    vertical-align: center;
+}
+
 #sub-header {
     font-size: 18px;
-    font-weight: 300;
-    margin-left: 20px;
-    margin-top: 10px;
+    opacity: 50%;
+    margin-left: 28px;
+    margin-top: 5px;
     margin-right: 10px;
     margin-bottom: 10px;
     padding-bottom: 20px;
-}
-
-#header {
-    margin-left: 20px;
-    margin-top: 0px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    padding-top: 20px;
 }
 
 /* Navigation Page Links */
@@ -55,26 +64,30 @@ body {
 ul {
     list-style-type: none;
     padding-inline-start: 10px;
+    margin-left: 15px;
+    margin-top: 8px;
+    margin-bottom: 8px;
   }  
 
 li { 
-    margin-top: 10px;
+    display:inline-block;
+    font-weight: bold;
+    margin-top: 5px;
     margin-right: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
-#finders {
+/* #finders {
     display:inline-block;
     font-weight: bold;
     font-size: 18px;
     margin: 0px;
     padding: 5px;
-}
+} */
 
 #finders-section {
-    display: inline-block;
     border: 2px solid var(--primary-color);
-    padding: 0px;
-    margin-left: 15px;
+    border-left: none;
+    border-right: none;
     margin-top: 15px;
 }
