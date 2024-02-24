@@ -1,0 +1,80 @@
+/* Universal */
+
+:root {
+    --primary-color: rgb(67, 179, 181);
+    --text-color: rgb(44, 46, 46);
+  }
+
+* {
+    font-family: 'San Francisco', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, Helvetica, sans-serif;
+    color: var(--text-color);
+}
+
+.bg-section {
+    background-color: var(--primary-color);
+}
+
+/* Body */
+body {
+    margin: 0px;
+}
+
+/* Header */
+#sub-header {
+    font-size: 18px;
+    font-weight: 300;
+    margin-left: 20px;
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 20px;
+}
+
+#header {
+    margin-left: 20px;
+    margin-top: 0px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    padding-top: 20px;
+}
+
+/* Navigation Page Links */
+
+.page-link {
+    text-decoration: none;
+}
+
+.page-link:hover {
+    color: var(--primary-color);
+}
+
+.current {
+    color: var(--primary-color);
+}
+
+ul {
+    list-style-type: none;
+    padding-inline-start: 10px;
+  }  
+
+li { 
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+#finders {
+    display:inline-block;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0px;
+    padding: 5px;
+}
+
+#finders-section {
+    display: inline-block;
+    border: 2px solid var(--primary-color);
+    padding: 0px;
+    margin-left: 15px;
+    margin-top: 15px;
+}
