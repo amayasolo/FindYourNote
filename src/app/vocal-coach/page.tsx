@@ -78,7 +78,7 @@ export default function VocalCoachPage() {
 
           {state === 'error' && (
             <div className="text-center space-y-4">
-              <p className="text-rose-500 font-medium">Analysis failed</p>
+              <p className="text-brand-stop font-medium">Analysis failed</p>
               <p className="text-slate-500 text-sm">{errorMsg}</p>
               {errorMsg.includes('ANTHROPIC_API_KEY') && (
                 <p className="text-slate-400 text-xs">

@@ -47,8 +47,8 @@ export default function ChordDisplay({ selected, matches, analysis }: ChordDispl
 
       {/* Functional analysis — shown for altered dominants and clusters */}
       {showAnalysis && analysis && (
-        <div className="rounded-lg bg-amber-50 border border-amber-200 p-4">
-          <p className="text-xs text-amber-600 uppercase tracking-widest mb-1 font-medium">
+        <div className="rounded-lg bg-brand-warn-soft border border-brand-warn-border p-4">
+          <p className="text-xs text-brand-warn uppercase tracking-widest mb-1 font-medium">
             Functional analysis
           </p>
           <p className="text-slate-900 font-semibold text-base">{analysis.summary}</p>
@@ -58,7 +58,7 @@ export default function ChordDisplay({ selected, matches, analysis }: ChordDispl
             </p>
           )}
           {analysis.missingNote && (
-            <p className="text-amber-600 text-xs mt-2 italic">{analysis.missingNote}</p>
+            <p className="text-brand-warn text-xs mt-2 italic">{analysis.missingNote}</p>
           )}
         </div>
       )}

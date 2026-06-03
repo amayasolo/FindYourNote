@@ -240,7 +240,7 @@ export default function Recorder({ onAnalyze, isAnalyzing }: RecorderProps) {
           onClick={recording ? () => stop(false) : start}
           className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 shadow-xl ${
             recording
-              ? 'bg-rose-500 hover:bg-rose-600 scale-110'
+              ? 'bg-brand-stop hover:bg-brand-stop-dark scale-110'
               : 'bg-brand-teal hover:bg-brand-teal-dark'
           }`}
         >
@@ -252,7 +252,7 @@ export default function Recorder({ onAnalyze, isAnalyzing }: RecorderProps) {
             </div>
           )}
           {recording && (
-            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-rose-400 rounded-full border-2 border-white animate-ping" />
+            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-brand-stop-soft rounded-full border-2 border-white animate-ping" />
           )}
         </button>
       ) : (

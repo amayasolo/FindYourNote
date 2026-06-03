@@ -8,6 +8,16 @@
   /* Indigo-violet that complements the teal */
   --color-brand-purple: oklch(55% 0.22 285);
   --color-brand-purple-dark: oklch(48% 0.21 285);
+
+  /* Recording stop / error — a specific coral-red, not generic rose */
+  --color-brand-stop: oklch(60% 0.22 18);
+  --color-brand-stop-dark: oklch(53% 0.21 18);
+  --color-brand-stop-soft: oklch(92% 0.06 18);
+
+  /* Functional analysis panel — warm gold, not generic amber */
+  --color-brand-warn: oklch(78% 0.14 82);
+  --color-brand-warn-soft: oklch(95% 0.05 82);
+  --color-brand-warn-border: oklch(85% 0.10 82);
 }
 
 html,
