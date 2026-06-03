@@ -52,11 +52,12 @@ export function detectAllChords(midiNotes: number[]): ChordMatch[] {
       );
       if (!arraysEqual(intervals, chordPCs)) continue;
 
-      const inversion = pitchClasses.indexOf(root);
+      // Inversion = which chord tone is in the bass.
+      // Old approach (pitchClasses.indexOf(root)) sorts by pitch class number, not musical position —
+      // e.g. F7 with F in the bass reported "2nd inversion" because C(0) and Eb(3) sort before F(5).
+      const bassIntervalFromRoot = (bassPC - root + 12) % 12;
+      const inversion = chordPCs.indexOf(bassIntervalFromRoot);
 
-      // High confidence: root is the bass note (inversion 0 in MIDI space, not just PC space)
-      // or it's a natural first inversion (inversion 1 with a simple chord).
-      // Low confidence: root is far from the bass — the engine is forcing a label.
       const rootIsBass = root === bassPC;
       const confidence: 'high' | 'low' =
         rootIsBass || (inversion === 1 && chord.intervals.length <= 4) ? 'high' : 'low';
@@ -112,14 +113,17 @@ export function analyzeFunctionally(midiNotes: number[]): FunctionalAnalysis | n
   // Chromatic / altered tension indicators
   const flatNine    = has(1);
   const naturalNine = has(2);
-  const sharpNine   = has(3) && minorSeventh && !majorThird; // m3 acting as ♯9 in dom context
-  const naturalElev = has(5);
-  const sharpElev   = has(6);
-  const flatThirteen = has(8) && !augFifth;
+  // ♯9: definitive when BOTH M3 and m3 are present with b7 (two "thirds" = one is a tension)
+  // Implied when 9 + m3 + b7 but no M3 — strong altered signal even if ambiguous
+  const sharpNine        = has(3) && minorSeventh && majorThird;
+  const sharpNineImplied = has(3) && minorSeventh && !majorThird && naturalNine;
+  const naturalElev  = has(5);
+  const sharpElev    = has(6);
+  // b13: interval 8 is b13 when natural 5th (7) is also present, otherwise it's an aug5
+  const flatThirteen = has(8) && has(7);
   const naturalThirt = has(9);
 
   const alteredTensionCount = [flatNine, sharpNine, sharpElev, flatThirteen].filter(Boolean).length;
-  const isDominantSkeleton = minorSeventh && (majorThird || (!majorThird && !minorThird));
 
   // ── Determine harmonic function ──
   let fn: HarmonicFunction;
@@ -128,10 +132,6 @@ export function analyzeFunctionally(midiNotes: number[]): FunctionalAnalysis | n
   if (minorSeventh && majorThird) {
     fn = alteredTensionCount >= 1 || sharpNine ? 'altered-dominant' : 'dominant';
   } else if (minorSeventh && !majorThird && alteredTensionCount >= 1) {
-    fn = 'altered-dominant';
-    missingNote = `major 3rd (${CHORD_ROOT_NAMES[(bassPC + 4) % 12]}) likely omitted`;
-  } else if (minorSeventh && naturalNine && sharpNine) {
-    // Has both 9 and ♯9 with a b7 — strong altered dominant signal even without a major 3rd
     fn = 'altered-dominant';
     missingNote = `major 3rd (${CHORD_ROOT_NAMES[(bassPC + 4) % 12]}) likely omitted`;
   } else if ((majorThird || !minorThird) && (majorSeventh || !minorSeventh)) {
@@ -154,7 +154,7 @@ export function analyzeFunctionally(midiNotes: number[]): FunctionalAnalysis | n
     if (augFifth)     tensions.push('♯5');
     if (flatNine)     tensions.push('♭9');
     if (naturalNine)  tensions.push('9');
-    if (sharpNine)    tensions.push('♯9');
+    if (sharpNine || sharpNineImplied) tensions.push('♯9');
     if (naturalElev)  tensions.push('11');
     if (sharpElev)    tensions.push('♯11');
     if (flatThirteen) tensions.push('♭13');
