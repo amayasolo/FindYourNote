@@ -1,12 +1,10 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useState, useCallback } from 'react';
 import Header from '../../components/Header';
 import Analysis from '../../components/vocal/Analysis';
+import Recorder from '../../components/vocal/Recorder';
 import type { DetectedNote, VocalStyle } from '../../components/vocal/Recorder';
-
-const Recorder = dynamic(() => import('../../components/vocal/Recorder'), { ssr: false });
 
 type PageState = 'idle' | 'analyzing' | 'done' | 'error';
 
@@ -61,7 +59,7 @@ export default function VocalCoachPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-8 shadow-sm">
+        <div className="rounded-2xl bg-white border border-slate-200 p-8 shadow-sm min-h-[380px] flex flex-col justify-center">
           {(state === 'idle' || state === 'analyzing') && (
             <Recorder onAnalyze={handleAnalyze} isAnalyzing={state === 'analyzing'} />
           )}
