@@ -17,7 +17,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
       <div className="w-full px-6 py-3 flex items-center gap-3">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <Image src="/fyn-logo.png" alt="FindYourNote" width={26} height={26} className="rounded object-contain" />
+          <Image src="/fyn-logo.png" alt="FindYourNote" width={28} height={28} className="rounded-lg object-contain" />
           <span className="text-slate-900 font-semibold text-base leading-none">FindYourNote</span>
         </Link>
         <nav className="ml-auto flex items-center gap-1">

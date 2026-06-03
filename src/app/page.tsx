@@ -1,60 +1,48 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import Header from '../components/Header';
-
-const FEATURES = [
-  {
-    href: '/vocal-coach',
-    title: 'Vocal Coach',
-    desc: 'Record up to 30 seconds of a vocal riff or run and get coaching feedback based on your singing style.',
-    cta: 'Open Vocal Coach',
-    btnClass: 'bg-brand-teal hover:bg-brand-teal-dark text-white',
-  },
-  {
-    href: '/piano',
-    title: 'Chord Finder',
-    desc: 'Click notes on a virtual piano keyboard and instantly see every chord those notes could form.',
-    cta: 'Open Chord Finder',
-    btnClass: 'bg-brand-purple hover:bg-brand-purple-dark text-white',
-  },
-];
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main className="max-w-3xl mx-auto px-4 py-16">
-        {/* Hero */}
-        <div className="text-center mb-14 flex flex-col items-center gap-4">
-          <div className="w-24 h-24 flex items-center justify-center">
-            <Image src="/fyn-logo.png" alt="FindYourNote" width={88} height={88} className="rounded-2xl object-contain" />
-          </div>
-          <h1 className="text-4xl font-bold text-slate-900">FindYourNote</h1>
-          <p className="text-slate-500 text-lg max-w-md">
-            Vocal analysis and chord discovery for singers and musicians.
-          </p>
+      <main className="min-h-[calc(100vh-57px)] max-w-5xl mx-auto px-6 flex flex-col items-center justify-center text-center gap-16 py-12">
+
+        <div className="flex flex-col items-center gap-5">
+          <h1 className="text-4xl font-bold text-slate-900 leading-tight">
+            Built for the way musicians actually practice.
+          </h1>
         </div>
 
-        {/* Feature cards */}
-        <div className="grid sm:grid-cols-2 gap-6">
-          {FEATURES.map(({ href, title, desc, cta, btnClass }) => (
-            <div
-              key={href}
-              className="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col gap-4 hover:border-slate-300 hover:shadow-md transition-all"
-            >
-              <div>
-                <h2 className="text-slate-900 font-semibold text-xl">{title}</h2>
-                <p className="text-slate-500 text-sm mt-1 leading-relaxed">{desc}</p>
-              </div>
-              <Link
-                href={href}
-                className={`mt-auto inline-block text-center py-2.5 px-5 rounded-lg text-sm font-semibold transition-colors ${btnClass}`}
-              >
-                {cta}
-              </Link>
-            </div>
-          ))}
+        <div className="grid sm:grid-cols-2 gap-5 w-full max-w-3xl text-left">
+          <Link
+            href="/vocal-coach"
+            className="group rounded-xl bg-white border border-brand-teal/40 p-8 flex flex-col gap-5 hover:border-brand-teal hover:shadow-sm transition-all"
+          >
+            <p className="text-xs text-slate-400 font-mono">FindYourRun</p>
+            <h2 className="text-slate-900 font-semibold text-2xl -mt-3">Vocal Coach</h2>
+            <p className="text-slate-500 text-sm leading-relaxed">
+              Record up to 30 seconds. Choose your style (R&B, gospel, jazz, classical) and get coaching that fits the tradition you&apos;re working in.
+            </p>
+            <span className="mt-auto text-sm font-semibold text-brand-teal group-hover:underline underline-offset-4">
+              Start recording →
+            </span>
+          </Link>
+
+          <Link
+            href="/piano"
+            className="group rounded-xl bg-white border border-brand-purple/40 p-8 flex flex-col gap-5 hover:border-brand-purple hover:shadow-sm transition-all"
+          >
+            <p className="text-xs text-slate-400 font-mono">FindYourChord</p>
+            <h2 className="text-slate-900 font-semibold text-2xl -mt-3">Chord Finder</h2>
+            <p className="text-slate-500 text-sm leading-relaxed">
+              Click keys on a virtual piano and see every chord those notes could form, including voicings, inversions, and altered dominants.
+            </p>
+            <span className="mt-auto text-sm font-semibold text-brand-purple group-hover:underline underline-offset-4">
+              Open piano →
+            </span>
+          </Link>
         </div>
+
       </main>
     </>
   );
