@@ -18,7 +18,7 @@ export default function Header() {
       <div className="w-full px-6 py-3 flex items-center gap-3">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <Image src="/fyn-logo.png" alt="FindYourNote" width={28} height={28} className="rounded-lg object-contain" />
-          <span className="text-slate-900 font-semibold text-base leading-none">FindYourNote</span>
+          <span className="text-slate-900 font-mono text-base leading-none">FindYourNote</span>
         </Link>
         <nav className="ml-auto flex items-center gap-1">
           {NAV.map(({ href, label }) => (

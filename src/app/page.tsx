@@ -8,7 +8,7 @@ export default function Home() {
       <main className="min-h-[calc(100vh-57px)] max-w-5xl mx-auto px-6 flex flex-col items-center justify-center text-center gap-16 py-12">
 
         <div className="flex flex-col items-center gap-3">
-          <p className="text-xs tracking-widest uppercase text-slate-400 font-medium">FindYourNote</p>
+          <p className="text-xs text-slate-400 font-mono">FindYourNote</p>
           <h1 className="text-4xl font-bold text-slate-900 leading-tight">
             Built for the way musicians actually practice.
           </h1>
