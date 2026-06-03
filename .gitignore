@@ -25,6 +25,9 @@ Thumbs.db
 # Claude Code workspace memory (local only)
 .claude/
 
+# Local progress/notes folder
+progress/
+
 # Debug logs
 npm-debug.log*
 yarn-debug.log*

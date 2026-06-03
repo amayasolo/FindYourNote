@@ -42,6 +42,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
+  if (notes.length < 3) {
+    return NextResponse.json({
+      analysis: '**Run Not Detected**\n\nNo clear pitch was picked up. Make sure your microphone is allowed, sing close to it, and try again.',
+    });
+  }
+
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
   const truncated = notes.slice(0, 60);
@@ -51,8 +57,8 @@ export async function POST(request: NextRequest) {
 
   const uniqueNotes = [...new Set(notes.map((n) => n.note))];
   const midiValues = notes.map((n) => n.midi);
-  const lowest = midiValues.length > 0 ? notes[midiValues.indexOf(Math.min(...midiValues))].note : '—';
-  const highest = midiValues.length > 0 ? notes[midiValues.indexOf(Math.max(...midiValues))].note : '—';
+  const lowest = midiValues.length > 0 ? notes[midiValues.indexOf(Math.min(...midiValues))].note : 'N/A';
+  const highest = midiValues.length > 0 ? notes[midiValues.indexOf(Math.max(...midiValues))].note : 'N/A';
 
   const styleDesc = STYLE_CONTEXT[style] ?? STYLE_CONTEXT['rnb-soul'];
   const styleLabel = STYLE_LABELS[style] ?? style;
@@ -70,7 +76,7 @@ Pitch detection data:
 Provide coaching feedback in this exact structure (use markdown bold for section headers):
 
 **Run Analysis**
-[1-2 sentences describing what the singer appears to have sung — range, shape, density of notes]
+[1-2 sentences describing what the singer appears to have sung (range, shape, density of notes]
 
 **Strengths**
 [1-2 specific positive observations, grounded in the ${styleLabel} style]

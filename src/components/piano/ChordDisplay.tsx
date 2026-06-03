@@ -45,7 +45,7 @@ export default function ChordDisplay({ selected, matches, analysis }: ChordDispl
         <p className="text-slate-900 font-mono font-semibold text-lg">{selectedNames}</p>
       </div>
 
-      {/* Functional analysis — shown for altered dominants and clusters */}
+      {/* Functional analysis, shown for altered dominants and clusters */}
       {showAnalysis && analysis && (
         <div className="rounded-lg bg-brand-warn-soft border border-brand-warn-border p-4">
           <p className="text-xs text-brand-warn uppercase tracking-widest mb-1 font-medium">
@@ -87,7 +87,7 @@ export default function ChordDisplay({ selected, matches, analysis }: ChordDispl
         </div>
       )}
 
-      {/* Low-confidence matches — demoted to "other interpretations" */}
+      {/* Low-confidence matches, demoted to "other interpretations" */}
       {lowConfidence.length > 0 && (highConfidence.length > 0 || showAnalysis) && (
         <div>
           <p className="text-xs text-slate-300 uppercase tracking-widest mb-2">
@@ -109,7 +109,7 @@ export default function ChordDisplay({ selected, matches, analysis }: ChordDispl
 
       {/* No matches at all */}
       {matches.length === 0 && !showAnalysis && (
-        <p className="text-slate-400 text-sm">No chord match found — try adding or removing notes</p>
+        <p className="text-slate-400 text-sm">No chord match found. Try adding or removing notes.</p>
       )}
 
       {/* Fallback: only low-confidence with no analysis */}

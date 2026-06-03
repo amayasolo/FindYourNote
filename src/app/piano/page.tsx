@@ -50,7 +50,7 @@ export default function PianoPage() {
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Chord Finder</h1>
             <p className="text-slate-500 mt-1 text-sm">
-              Click piano keys to select notes — chord matches appear below.
+              Click piano keys to select notes. Chord matches appear below.
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export default function PianoPage() {
           )}
         </div>
 
-        {/* Piano keyboard — always rendered, audio loads in background */}
+        {/* Piano keyboard, always rendered, audio loads in background */}
         <div className="rounded-2xl bg-slate-950 border border-slate-800 mb-6 relative">
           {!ready && (
             <div className="absolute top-2 right-3 z-20 flex items-center gap-1.5 text-slate-600 text-xs">

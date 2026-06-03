@@ -165,7 +165,7 @@ export function specToName(spec: ChordSpec): string {
     return `Major 7${altPart}${no5()}`;
   }
 
-  // ── Altered dominant — jazz shorthand, "Dominant" is implied ──
+  // ── Altered dominant: jazz shorthand, "Dominant" is implied ──
   if (Q === 'dominant' && alts.length > 0) {
     const ninthAltered      = alts.some((a) => a === 'b9' || a === '#9');
     const eleventhAltered   = alts.includes('#11');
@@ -221,7 +221,7 @@ export function specToName(spec: ChordSpec): string {
   return prefix;
 }
 
-// ── Catalog generator — all logic flows through buildChord + specToName ──────
+// ── Catalog generator: all logic flows through buildChord + specToName ──────
 
 interface CatalogEntry {
   spec: ChordSpec;
@@ -430,10 +430,10 @@ function generateChordCatalog(): CatalogEntry[] {
   return catalog;
 }
 
-// Pre-computed catalog — generated once from the rule engine
+// Pre-computed catalog: generated once from the rule engine
 export const CHORD_CATALOG = generateChordCatalog();
 
-// CHORDS kept for external compatibility — derived from catalog
+// CHORDS kept for external compatibility: derived from catalog
 export const CHORDS: ChordDefinition[] = CHORD_CATALOG.map((e) => ({
   name: e.name,
   intervals: e.intervals,

@@ -19,7 +19,7 @@ export const VOCAL_STYLES: { value: VocalStyle; label: string }[] = [
   { value: 'alternative', label: 'Alternative' },
 ];
 
-const MAX_DURATION = 30;
+const MAX_DURATION = 15;
 const BAR_COUNT = 50;
 
 interface RecorderProps {
@@ -264,7 +264,7 @@ export default function Recorder({ onAnalyze, isAnalyzing }: RecorderProps) {
 
       {!recording && !isAnalyzing && (
         <p className="text-slate-600 text-xs">
-          Tap record, sing your run, tap stop — max {MAX_DURATION}s
+          Tap record, sing your run, tap stop (max {MAX_DURATION}s)
         </p>
       )}
 

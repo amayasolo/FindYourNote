@@ -53,7 +53,7 @@ export function detectAllChords(midiNotes: number[]): ChordMatch[] {
       if (!arraysEqual(intervals, chordPCs)) continue;
 
       // Inversion = which chord tone is in the bass.
-      // Old approach (pitchClasses.indexOf(root)) sorts by pitch class number, not musical position —
+      // Old approach (pitchClasses.indexOf(root)) sorts by pitch class number, not musical position.
       // e.g. F7 with F in the bass reported "2nd inversion" because C(0) and Eb(3) sort before F(5).
       const bassIntervalFromRoot = (bassPC - root + 12) % 12;
       const inversion = chordPCs.indexOf(bassIntervalFromRoot);
@@ -114,7 +114,7 @@ export function analyzeFunctionally(midiNotes: number[]): FunctionalAnalysis | n
   const flatNine    = has(1);
   const naturalNine = has(2);
   // ♯9: definitive when BOTH M3 and m3 are present with b7 (two "thirds" = one is a tension)
-  // Implied when 9 + m3 + b7 but no M3 — strong altered signal even if ambiguous
+  // Implied when 9 + m3 + b7 but no M3: strong altered signal even if ambiguous
   const sharpNine        = has(3) && minorSeventh && majorThird;
   const sharpNineImplied = has(3) && minorSeventh && !majorThird && naturalNine;
   const naturalElev  = has(5);
@@ -172,7 +172,7 @@ export function analyzeFunctionally(midiNotes: number[]): FunctionalAnalysis | n
     if (naturalElev)   tensions.push('11');
     if (naturalThirt)  tensions.push('13');
   } else {
-    // cluster / ambiguous — just list intervals symbolically
+    // cluster / ambiguous, list intervals symbolically
     const SYM: Record<number, string> = {
       1: '♭9', 2: '9', 3: '♯9/m3', 4: '3', 5: '11', 6: '♯11/♭5',
       7: '5', 8: '♭13/♯5', 9: '13/dim7', 10: '♭7', 11: 'maj7',

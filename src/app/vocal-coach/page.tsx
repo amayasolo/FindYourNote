@@ -55,7 +55,7 @@ export default function VocalCoachPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900">Vocal Coach</h1>
           <p className="text-slate-500 mt-1">
-            Record a run (max 30s), choose your style, get targeted coaching feedback.
+            Choose your style, record a run, and get vocal feedback.
           </p>
         </div>
 
