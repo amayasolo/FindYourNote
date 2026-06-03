@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  /* OG brand teal — rgb(67, 179, 181) */
+  --color-brand-teal: oklch(70.4% 0.14 195.4);
+  --color-brand-teal-dark: oklch(62% 0.13 195.4);
+
+  /* Indigo-violet that complements the teal */
+  --color-brand-purple: oklch(55% 0.22 285);
+  --color-brand-purple-dark: oklch(48% 0.21 285);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
